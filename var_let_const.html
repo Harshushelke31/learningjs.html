@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var fname="harshada";
+        var fname="Shelke";
+        fname="Krutika";
+        document.write(fname);
+     </script>
+
+     <script>
+        let l_name="Shelke";
+        l_name="ola";
+     </script>
+
+     <script>
+        var x=103;
+        let y=102;
+        const z=103; 
+        document.write("<br>");
+        function scopeExample(){
+        var x=1;//function scope
+        let y=2;
+        const z=3; 
+        if(true)
+        {
+        var x=10;
+        let y=20;
+        const z=30; 
+        document.write(x);
+        document.write(y);
+        document.write(z);
+        document.write("<br>");
+
+
+        }
+         document.write(x);
+        document.write(y);
+        document.write(z);
+        document.write("<br>");
+
+
+
+
+        
+        }
+        scopeExample();
+         document.write(x);
+        document.write(y);
+        document.write(z);
+        document.write("<br>");
+
+
+     </script>
+</body>
+</html>
