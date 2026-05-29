@@ -12,65 +12,69 @@
         <div class="card shadow" style="width: 100%; max-width: 500px;">
             <div class="card-body">
                 <h4 class="card-title text-center mb-4">Simple Calculator</h4>
-                <form id="calcForm">
+                <form id="calcForm" name="myform">
                     <div class="mb-3">
                         <label for="num1" class="form-label">Num1:</label>
-                        <input type="number" class="form-control" id="num1" required>
+                        <input name="n1" type="number" class="form-control" id="num1" required>
                     </div>
                     <div class="mb-3">
                         <label for="num2" class="form-label">Num2:</label>
-                        <input type="number" class="form-control" id="num2" required>
+                        <input name="n2" type="number" class="form-control" id="num2" required>
                     </div>
                     <div class="mb-3 text-center">
-                        <button type="button" class="btn btn-primary me-2" onclick="calculate('add')">+</button>
-                        <button type="button" class="btn btn-secondary me-2" onclick="calculate('subtract')">-</button>
-                        <button type="button" class="btn btn-success me-2" onclick="calculate('multiply')">*</button>
-                        <button type="button" class="btn btn-danger" onclick="calculate('divide')">/</button>
-                        <button type="button" class="btn btn-warning" onclick="calculate('modulo')">%</button>
+                        <button type="button" class="btn btn-primary me-2" onclick="calculateAdd()">+</button>
+                        <button type="button" class="btn btn-secondary me-2" onclick="calculateSub()">-</button>
+                        <button type="button" class="btn btn-success me-2" onclick="calculateMulti()">*</button>
+                        <button type="button" class="btn btn-danger" onclick="calculateDiv()">/</button>
+                        <button type="reset" class="btn btn-success me-2">Reset</button> 
+                        
                     </div>
                     <div class="mb-3">
                         <label for="result" class="form-label">Result:</label>
-                        <input type="text" class="form-control" id="result" readonly>
+                        <input name="res"  type="text" class="form-control" id="result" readonly>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- JavaScript -->
+    
+
     <script>
-        function calculate(operation) {
-            const num1 = parseFloat(document.getElementById('num1').value);
-            const num2 = parseFloat(document.getElementById('num2').value);
-            let result;
+        var a,b,result;
 
-            if (isNaN(num1) || isNaN(num2)) {
-                alert("Please enter valid numbers.");
-                return;
-            }
+        function calculateAdd()
+        {
+            a=Number(document.myform.n1.value);
+            b=Number(document.myform.n2.value);
+            result=a+b;
+            document.myform.res.value=result.toFixed(3);
+        }
 
-            switch (operation) {
-                case 'add':
-                    result = num1 + num2;
-                    break;
-                case 'subtract':
-                    result = num1 - num2;
-                    break;
-                case 'multiply':
-                    result = num1 * num2;
-                    break;
-                case 'divide':
-                    if (num2 === 0) {
-                        result = "Cannot divide by zero";
-                    } else {
-                        result = num1 / num2;
-                    }
-                    break;
-                default:
-                    result = "Invalid operation";
-            }
 
-            document.getElementById('result').value = result;
+        function calculateSub()
+        {
+            a=Number(document.myform.n1.value);
+            b=Number(document.myform.n2.value);
+            result=a-b;
+            document.myform.res.value=result.toFixed(3);
+        }
+
+
+        function calculateMulti()
+        {
+            a=Number(document.myform.n1.value);
+            b=Number(document.myform.n2.value);
+            result=a*b;
+            document.myform.res.value=result.toFixed(3);
+        }
+
+        function calculateDiv()
+        {
+            a=Number(document.myform.n1.value);
+            b=Number(document.myform.n2.value);
+            result=a/b;
+            document.myform.res.value=result.toFixed(3);
         }
     </script>
 </body>

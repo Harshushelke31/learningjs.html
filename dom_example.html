@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 id="heading">This is plain html output</h2>
+    <button onclick="changeText()">Click Me</button>
+
+    <p id="para">This is Paragraph</p>
+    <button onclick="changeColor()">Click Me</button>
+
+    <script>
+        function changeText(){
+            document.getElementById("heading").innerHTML="Wlcome to DOM in JavaScript";
+        }
+
+        function changeColor(){
+            document.getElementById("para").style.color="red";
+            document.getElementById("para").style.fontSize="30px";
+        }
+    </script>
+</body>
+</html>

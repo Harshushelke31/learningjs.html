@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var mixArray=[100,"Harshada",true,10.55];
+        document.write("<b>Full Array </b>" + mixArray);
+    
+<!-- using for loop -->
+    
+        var array=[10,20,30,40,50,60,70,80,90,100]
+
+        sumFor=0;
+        document.write("<h2>Using For loop<h2><ul>")
+        for(i=0;i<array.length;i++){
+            document.write("<li>" + array[i]+"</li>")
+                sumFor+=array[i];
+        }
+
+        document.write("</ul>")
+        document.write("Total sum using for loop=" + sumFor + "<hr>")
+
+
+        
+    //    while loop
+
+        sumWhile=0;
+        var j=0;
+
+        document.write("<h2>Using While Loop<h2><ul>")
+            while(j<array.length){
+                document.write("<li>" + array[j]+"</li>")
+                sumWhile+=array[j]
+            }
+            document.write("</ul>")
+        document.write("Total sum using for loop=" + sumWhile+ "<hr>")
+
+
+        </script>
+
+
+
+
+
+
+
+</body>
+</html>

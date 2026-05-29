@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var a=["Harshada",21,"BSC CS"]
+        document.write(a+ "<br>");
+        a[2]="BCS";
+         document.write(a+ "<br>");
+         delete a[1];
+          document.write(a+ "<br>");
+
+
+    </script>
+
+    <script>
+        var b=["Harshada","Priyanka","krutika","pooja","vaishnavi","samruddhi"];
+        document.write(b+"<br>");
+        b.sort();
+         document.write(b+"<br>");
+        b.reverse();
+         document.write(b+"<br>");
+
+    </script>
+
+    <script>
+        // add-delete
+        var c=["harshada","pooja","krutika","Dhara","priyanka"]
+        document.write(c+"<br>")
+        c.pop();
+        c.pop();
+        document.write(c+"<br>")
+        c.push("Rahul");
+        c.push("Shubham");
+         document.write(c+"<br>")
+
+    </script>
+
+    <!-- shift-unshift -->
+
+    <script>
+        var c=["harshada","pooja","krutika","Dhara","priyanka"]
+        document.write(c+"<br>")
+        c.shift();
+        c.shift();
+        document.write(c+"<br>")
+        c.unshift("Rahul");
+        c.unshift("Shubham");
+         document.write(c+"<br>")
+    </script>
+
+    <script>
+        var a=["Harshada","Krutika","pooja"];
+        var b=["Vaishnavi","samruddhi","payal"];
+        
+
+        var c=a.concat(b);
+        document.write(c+"<br>")
+        var d=c.join("/");
+        document.write(d+ "<br>")
+
+
+    </script>
+
+    <script>
+         var a=["Harshada","Krutika","pooja"];
+        var b=["Vaishnavi","samruddhi","payal"];
+        var c=["Rahul","Aniket"];
+
+        var d=a.concat(b,c);
+        documnet.write(d+ "<br>")
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <div class="tab-pane fade" id="validate" role="tabpanel">
+          <form id="contactform" class="p-4 border rounder" onsubmit="return validate()">
+
+
+            <div id="successalert" class="alert alert-success d-none" role="alert">
+
+            </div>
+            <!-- Name -->
+            <div class="mb-3">
+              <label class="form-label"><i class="bi bi-person-fill"></i> Full Name</label>
+              <input type="text" class="form-control" id="name" placeholder="Enter full name" required>
+               <span class="text-danger" id="nameError"></span>
+            </div><br><br>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label"><i class="bi bi-envelope-fill"></i> Email</label>
+              <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+              <span class="text-danger" id="emailError"></span>
+            </div><br><br>
+
+            <!-- password -->
+            <div class="mb-3">
+              <label class="form-label"><i class="bi bi-lock-fill"></i> Password</label>
+              <input type="password" class="form-control" id="password" placeholder="Create password" required>
+               <span class="text-danger" id="passwordError"></span>
+            </div><br><br>
+
+            <!-- confirm password -->
+            <div class="mb-3">
+              <label class="form-label"><i class="bi bi-lock-fill"></i> Confirm Password</label>
+              <input type="password" class="form-control" id="conformpassword" placeholder="Confirm password" required>
+               <span class="text-danger" id="conpasswordError"></span>
+            </div><br><br>
+
+
+            <button type="submit" class="btn btn-warning w-100">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    function validate(){
+        // Get form value
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const Conformpassword = document.getElementById("Confirm password").value.trim();
+
+
+        // Error Span
+
+        const nameError=document.getElementById("nameError");
+        const emailError=document.getElementById("emailError");
+        const passwordError=document.getElementById("passwordError");
+        const conpasswordError=document.getElementById("conpasswordError");
+
+        // clear previous error messege
+
+        nameError.textContent="";
+        emailError.textContent="";
+        passwordError.textContent="";
+        conpasswordError.textContent="";
+
+
+        let isVaild=true;
+
+        if(name==="  "){
+            nameError.textContent="Plese enter your name"
+            isValid=false;
+        }else if(name.length<3){
+            nameError.textContent="plese enter atleast 2 character"
+        }
+        if(email==" "){
+            emailError.textContent="Plese enter your email"
+            isValid=false;
+        }else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+            emailError.textContent="plese enter vaild email address"
+            isValid=flase;
+        }
+        
+        const passwordPattern=/^(?=.[0-9])(?=.[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{6,}$/;
+        if(password===" "){
+            passwordError.textContent="Plese enter password";
+            isValid=false;
+        }else if(!passwordError.test(password)){
+            passwordError.textContent="Password atlest must be 8 character, include a number & a special character.";
+            isVaild=flase;
+
+        }
+        if(conpasswordError ===" "){
+            conpasswordError.textContent="plese confirm your password";
+            isVaild=flase;
+
+        }else if(conpassword!==password){
+            conpasswordError.textContent="password do not match";
+            isVaild=flase;
+        }
+
+        if(isVaild){
+           alert("Form Submitted Successfuly");
+        }
+
+
+        return isValid;
+
+
+
+
+
+
+    }
+
+
+
+  </script>
+
+
+
+</body>
+</html>
